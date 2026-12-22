@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Informe Técnico Forense Online — Circo de los Altares (Campo de Hielo Sur, 2026)</title>
+  <style>
+    :root {
+      --navy: #0b1120;
+      --primary: #1b2a4a;
+      --accent: #b91c1c;
+      --accent-soft: #fef2f2;
+      --cyan: #0284c7;
+      --green: #15803d;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.62;
+    }
+    /* Sticky Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 17, 32, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--accent);
+      padding: 0 20px;
+    }
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 60px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+    .brand span { color: #f87171; }
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: #ffffff; }
+    .btn-pdf {
+      background: var(--accent);
+      color: #ffffff !important;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 700 !important;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      transition: background 0.15s, transform 0.15s;
+    }
+    .btn-pdf:hover { background: #991b1b; transform: translateY(-1px); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0b1120 0%, #1b2a4a 60%, #1e293b 100%);
+      color: #ffffff;
+      padding: 52px 20px 44px;
+      border-bottom: 4px solid var(--accent);
+    }
+    .hero-inner { max-width: 1120px; margin: 0 auto; }
+    .kicker {
+      display: inline-block;
+      background: rgba(185, 28, 28, 0.25);
+      border: 1px solid #f87171;
+      color: #fecaca;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(1.75rem, 3.4vw, 2.55rem);
+      line-height: 1.18;
+      margin: 0 0 14px;
+      font-weight: 800;
+    }
+    .hero p.lead {
+      font-size: 1.06rem;
+      color: #cbd5e1;
+      max-width: 860px;
+      margin: 0 0 24px;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+    .btn-secondary {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.18); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+    .kpi-card {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .kpi-val { font-size: 1.28rem; font-weight: 800; color: #fde047; margin-bottom: 2px; }
+    .kpi-val.alert { color: #f87171; }
+    .kpi-val.cyan { color: #38bdf8; }
+    .kpi-lbl { font-size: 0.8rem; color: #cbd5e1; }
+
+    /* Main Content */
+    .container { max-width: 1120px; margin: 0 auto; padding: 34px 20px 64px; }
+    section.block {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px 30px;
+      margin-bottom: 28px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    h2 {
+      font-size: 1.48rem;
+      color: var(--primary);
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary);
+    }
+    h3 { font-size: 1.12rem; color: var(--primary); margin: 20px 0 8px; }
+    p { margin: 0 0 12px; }
+    .callout {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 14px 18px;
+      border-radius: 6px;
+      margin: 16px 0;
+    }
+    .callout strong { color: var(--accent); }
+
+    /* Primary Evidence Grid (Video + Twitter) */
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 22px;
+      margin-top: 16px;
+    }
+    .evidence-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .evidence-box video {
+      width: 100%;
+      max-height: 460px;
+      border-radius: 6px;
+      background: #000000;
+    }
+    .evidence-box img.tweet-img {
+      width: 100%;
+      max-height: 460px;
+      object-fit: contain;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+      background: #000000;
+    }
+
+    /* Map Showcase Cards */
+    .map-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 18px 0 24px;
+      background: #0b1120;
+    }
+    .map-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: zoom-in;
+      transition: opacity 0.15s;
+    }
+    .map-card img:hover { opacity: 0.94; }
+    .map-caption {
+      background: #f8fafc;
+      color: var(--text);
+      padding: 14px 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+    .map-caption strong { color: var(--primary); }
+    .zoom-hint {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: var(--cyan);
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin: 16px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: var(--primary); color: #ffffff; font-weight: 700; }
+    tbody tr:nth-child(even) { background: #f8fafc; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    code { background: #e2e8f0; padding: 2px 5px; border-radius: 4px; font-size: 0.85em; }
+
+    /* Filterable Photogrammetric Gallery */
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 18px; }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--primary);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .gallery-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #ffffff;
+      cursor: zoom-in;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .gallery-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(15,23,42,0.1); }
+    .gallery-thumb { position: relative; height: 180px; background: #0f172a; overflow: hidden; }
+    .gallery-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cat-badge {
+      position: absolute; top: 8px; left: 8px;
+      font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 4px; color: #ffffff;
+    }
+    .cat-clave { background: #b91c1c; }
+    .cat-circo { background: #0284c7; }
+    .cat-viedma { background: #334155; }
+    .gallery-body { padding: 10px 12px; }
+    .gallery-body h4 { margin: 0 0 4px; font-size: 0.9rem; color: var(--primary); }
+    .gallery-body p { margin: 0; font-size: 0.8rem; color: var(--muted); line-height: 1.4; }
+
+    /* Lightbox Modal */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(2, 6, 23, 0.94);
+      padding: 24px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 95vw; max-height: 82vh; object-fit: contain; border-radius: 6px; border: 1px solid #475569; }
+    .lightbox-cap { color: #f8fafc; max-width: 900px; text-align: center; margin-top: 12px; font-size: 0.94rem; }
+    .lightbox-close {
+      position: absolute; top: 18px; right: 24px;
+      background: #ef4444; color: #fff; border: none; border-radius: 6px;
+      padding: 8px 14px; font-weight: 700; cursor: pointer; font-size: 0.9rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 20px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="#resumen">INFORME FORENSE <span>CIRCO DE LOS ALTARES</span></a>
+      <div class="nav-links">
+        <a href="#evidencia">Video y Denuncia X</a>
+        <a href="#cartografia">Mapas y Esquemas</a>
+        <a href="#galeria">Fotogramas</a>
+        <a href="#analisis">Acuerdo 1998</a>
+        <a href="#metadatos">Metadatos</a>
+        <a class="btn-pdf" href="assets/media/Informe_Tecnico_Forense_Circo_de_los_Altares_V2_2026.pdf" download="Informe_Tecnico_Forense_Circo_de_los_Altares_V2_2026.pdf">⬇ Descargar PDF (V2)</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="resumen">
+    <div class="hero-inner">
+      <span class="kicker">Informe Técnico de Denuncia y Geolocalización Forense • 22 de diciembre de 2026</span>
+      <h1>Incursión de Gendarmería Nacional Argentina en el Circo de los Altares (Campo de Hielo Patagónico Sur)</h1>
+      <p class="lead">Reconstrucción fotogramétrica 3D (Pothenot-Snellius) desde el video difundido oficialmente por Gendarmería Nacional Argentina, cartografía satelital multiescala hasta ~0,78 m/px, análisis del Acuerdo Binacional de 1998 (Decreto N.° 1155) y proyección del vector táctico hacia la frontera histórica pretendida previa a 1998.</p>
+      <div class="hero-actions">
+        <a class="btn-pdf" href="assets/media/Informe_Tecnico_Forense_Circo_de_los_Altares_V2_2026.pdf" download="Informe_Tecnico_Forense_Circo_de_los_Altares_V2_2026.pdf">⬇ Descargar Informe Completo en PDF (8 págs.)</a>
+        <a class="btn-secondary" href="#cartografia">Ver Mapas y Diagrama 3D</a>
+        <a class="btn-secondary" href="#evidencia">Ver Video Oficial y Post en X</a>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-val">49°16'54"S, 73°07'28"O</div>
+          <div class="kpi-lbl">Estación de cámara verificada (±150 m)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val alert">+232 m al Norte</div>
+          <div class="kpi-lbl">Cámara al norte del paralelo 49°17'02"S (rango 82–382 m N)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val alert">+433 m al Norte</div>
+          <div class="kpi-lbl">Cordada de 5 gendarmes marchando rumbo NNE (014°)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val cyan">~647 m restantes</div>
+          <div class="kpi-lbl">Brecha directa al límite histórico argentino previo a 1998 (49°16'27"S)</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="block">
+      <h2>1. Resumen Ejecutivo</h2>
+      <p>Entre el <strong>11 y el 14 de diciembre de 2026</strong>, integrantes del Grupo de Especialistas en Alta Montaña (GEAM) de Gendarmería Nacional Argentina —pertenecientes a los escuadrones 42 «Calafate», 43 «Río Turbio» y 44 «Ushuaia»— ejecutaron una patrulla pedestre de 85,7 km desde El Chaltén atravesando Laguna Toro, el glaciar Túnel Superior y Laguna de los Esquíes hasta internarse en el <strong>Circo de los Altares</strong>.</p>
+      <p>En sus redes institucionales, Gendarmería presentó la actividad como una operación de <em>«control y vigilancia fronteriza»</em> orientada a reafirmar presencia institucional en sectores próximos al límite internacional. En Chile, el senador por Aysén <strong>Miguel Ángel Calisto</strong> denunció públicamente el hecho el 20 de diciembre de 2026 como una <em>«provocación»</em> que vulnera la soberanía nacional y solicitó a la Cancillería presentar una nota de protesta diplomática.</p>
+      <div class="callout">
+        <strong>Hallazgo central:</strong> La resección angular Pothenot-Snellius sobre los fotogramas del video difundido por la propia Gendarmería demuestra que la patrulla traspasó hacia el norte la proyección occidental del <strong>paralelo 49°17'02"S</strong> (Acuerdo de 1998, Decreto N.° 1155), avanzando encordada en dirección directa hacia la antigua frontera pretendida por Argentina previa a 1998 (49°16'27"S).
+      </div>
+    </section>
+
+    <section class="block" id="evidencia">
+      <h2>2. Evidencia Primaria: Video Oficial de Gendarmería y Denuncia Inicial en X</h2>
+      <p>El presente informe se sustenta directamente en el registro audiovisual difundido por Gendarmería Nacional Argentina (con cierres institucionales de <em>Gendarmería Nacional Argentina</em> y <em>Ministerio de Seguridad Nacional — República Argentina</em>) y en la denuncia pública difundida en X el 20 de diciembre de 2026.</p>
+      <div class="evidence-grid">
+        <div class="evidence-box">
+          <h3>Video difundido por Gendarmería Nacional Argentina (1:09)</h3>
+          <video controls playsinline preload="metadata">
+            <source src="assets/media/video_gendarmeria_circo_altares.mp4" type="video/mp4">
+            Tu navegador no soporta la reproducción de video HTML5.
+          </video>
+          <p style="font-size:0.86rem; color:var(--muted);">Incluye el desplazamiento desde El Chaltén, el cruce de río en tirolesa, la travesía por el Glaciar Viedma, los paneos en el Circo de los Altares (0:48–0:55) y el cierre oficial del Ministerio de Seguridad Nacional.</p>
+        </div>
+        <div class="evidence-box">
+          <h3>Captura de la denuncia inicial en X (@MiguelCalisto)</h3>
+          <img class="tweet-img" src="assets/media/captura_x_calisto.jpg" alt="Captura del post en X del senador Miguel Ángel Calisto el 20 de diciembre de 2026" onclick="openLightbox('assets/media/captura_x_calisto.jpg', 'Denuncia inicial en X (@MiguelCalisto, 20 dic. 2026)', 'Publicación original exigiendo nota de protesta diplomática ante el despliegue de Gendarmería Argentina en el Circo de los Altares.')">
+          <p style="font-size:0.86rem; color:var(--muted);">Publicado el 20 de diciembre de 2026 a las 17:58. <a href="https://x.com/MiguelCalisto/status/2134755413707153565?s=08" target="_blank" rel="noopener">Abrir publicación original en X ↗</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="cartografia">
+      <h2>3. Cartografía Forense, Dibujos Paramétricos y Reconstrucción 3D</h2>
+      <p>Haz clic sobre cualquier mapa o diagrama para abrirlo en pantalla completa con alta resolución.</p>
+
+      <div class="map-card">
+        <img src="assets/maps/mapa_general_seccion_b.jpg" alt="Mapa general regional de la Sección B y ruta de 85,7 km desde El Chaltén" onclick="openLightbox('assets/maps/mapa_general_seccion_b.jpg', 'Figura 1 — Mapa General Regional (ESRI World Imagery)', 'Contexto completo de la Sección B (Acuerdo de 1998) y ruta de 85,7 km desde El Chaltén hasta el Circo de los Altares.')">
+        <div class="map-caption">
+          <strong>Figura 1 — Mapa General Regional (Sección B y Ruta de Aproximación):</strong> Contexto geográfico completo del Campo de Hielo Patagónico Sur, polígono de la Sección B, traza de peritos de 1898, límites previos de Chile y Argentina y ruta pedestre desde El Chaltén.
+          <div class="zoom-hint">🔍 Clic para ampliar</div>
+        </div>
+      </div>
+
+      <div class="map-card">
+        <img src="assets/maps/diagrama_parametrico_seccion_b.jpg" alt="Dibujo paramétrico de la Sección B, Puntos A y B y perfil de transgresión del paralelo 49°17'02 S" onclick="openLightbox('assets/maps/diagrama_parametrico_seccion_b.jpg', 'Figura 2 — Dibujos Paramétricos del Acuerdo de 1998 y Transgresión', 'Panel A: Geometría de la Sección B (69,5 × 47,2 km), Punto A y Punto B. Panel B: Perfil latitudinal de transgresión en 73°07'28"O.')">
+        <div class="map-caption">
+          <strong>Figura 2 — Dibujos Paramétricos (Sección B, Puntos A–B y Transgresión Latitudinal):</strong> Dimensiones exactas del polígono de 1998 y perfil en metros desde el paralelo 49°17'02"S hacia la cámara (+232 m), la cordada (+433 m), el límite histórico pretendido argentino (+1.080 m) y el borde norte del Circo (+1.770 m).
+          <div class="zoom-hint">🔍 Clic para ampliar</div>
+        </div>
+      </div>
+
+      <div class="map-card">
+        <img src="assets/maps/diagrama_3d_pothenot_snellius.jpg" alt="Mosaico azimutal con fotogramas del video oficial y diagrama cartográfico 3D Pothenot-Snellius" onclick="openLightbox('assets/maps/diagrama_3d_pothenot_snellius.jpg', 'Figura 3 — Mosaico Azimutal y Diagrama Cartográfico 3D Pothenot-Snellius', 'Resección angular inversa sobre los fotogramas del video oficial e intersección 3D de arcos capaces C1 ∩ C2 + alineación Espolón → Cerro Torre.')">
+        <div class="map-caption">
+          <strong>Figura 3 — Reconstrucción Fotogramétrica 3D y Mosaico Azimutal (Pothenot-Snellius):</strong> Panel superior con los fotogramas del video oficial de Gendarmería anotados con azimutes exactos (Δα₁ = 57°, Δα₂ = 45°, Δα₃ = 38°; razón Δα₂/Δα₃ = 1,19). Panel inferior con la intersección tridimensional de los arcos capaces C₁ ∩ C₂ en la estación P (49°16'54"S, 73°07'28"O).
+          <div class="zoom-hint">🔍 Clic para ampliar</div>
+        </div>
+      </div>
+
+      <div class="map-card">
+        <img src="assets/maps/mapa_forense_z16.jpg" alt="Mapa forense final del Circo de los Altares en Google Satellite Zoom 16" onclick="openLightbox('assets/maps/mapa_forense_z16.jpg', 'Figura 4 — Mapa Forense del Circo de los Altares (Google Satellite Z16 • ~1,56 m/px)', 'Estación P (±150 m), rayos azimutales, Punto B, paralelo 49°17'02"S y trazas históricas.')">
+        <div class="map-caption">
+          <strong>Figura 4 — Mapa Forense del Circo de los Altares (Google Satellite Z16 • ~1,56 m/px):</strong> Vista integral de la cuenca del Circo de los Altares con Punto B, paralelo 49°17'02"S, rayos azimutales hacia todas las cumbres de control, espolón rocoso negro y límite pretendido histórico argentino previo a 1998.
+          <div class="zoom-hint">🔍 Clic para ampliar</div>
+        </div>
+      </div>
+
+      <div class="map-card">
+        <img src="assets/maps/mapa_ultracercano_z17.jpg" alt="Mapa táctico ultra-cercano en Google Satellite Zoom 17" onclick="openLightbox('assets/maps/mapa_ultracercano_z17.jpg', 'Figura 5 — Mapa Táctico Ultra-Cercano (Google Satellite Z17 • ~0,78 m/px)', 'Detalle submétrico entre el paralelo 49°17'02"S, el límite pretendido histórico argentino (49°16'27"S) y el borde norte del Circo (Cordón Rincón–Domo Blanco).')">
+        <div class="map-caption">
+          <strong>Figura 5 — Mapa Táctico Ultra-Cercano (Google Satellite Z17 • ~0,78 m/px):</strong> Acercamiento de 2,54 × 2,48 km entre el paralelo 49°17'02"S (verde), el límite pretendido histórico argentino en 49°16'27"S (celeste, +1.080 m) y el borde máximo norte del Circo / Cordón Rincón–Domo Blanco (rojo discontinuo, +1.770 m), detallando la brecha de ~647 m frente a la cordada.
+          <div class="zoom-hint">🔍 Clic para ampliar</div>
+        </div>
+      </div>
+
+      <h3>Tabla de Puntos de Control Geodésicos desde la Estación P (49°16'54"S, 73°07'28"O)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Punto de control</th>
+              <th>Coordenadas WGS84</th>
+              <th class="num">Altitud</th>
+              <th class="num">Distancia</th>
+              <th class="num">Azimut</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Cerro Rincón (cara sur)</strong></td><td>49°16'04"S, 73°07'59"O</td><td class="num">2.465 m</td><td class="num">1,67 km</td><td class="num">338,2° (NNW)</td></tr>
+            <tr><td><strong>Collado Rincón–Domo Blanco</strong></td><td>49°16'06"S, 73°07'17"O</td><td class="num">~2.050 m</td><td class="num">1,53 km</td><td class="num">008,2° (NNE)</td></tr>
+            <tr><td><strong>Cerro Domo Blanco</strong></td><td>49°16'05"S, 73°06'35"O</td><td class="num">2.507 m</td><td class="num">1,86 km</td><td class="num">035,5° (NE)</td></tr>
+            <tr><td><strong>Aguja Cuatro Dedos</strong></td><td>49°16'25"S, 73°05'53"O</td><td class="num">~2.290 m</td><td class="num">2,12 km</td><td class="num">064,6° (ENE)</td></tr>
+            <tr><td><strong>Aguja Bífida</strong></td><td>49°16'45"S, 73°05'59"O</td><td class="num">2.394 m</td><td class="num">1,83 km</td><td class="num">080,4° (E)</td></tr>
+            <tr><td><strong>Cerro Standhardt</strong></td><td>49°17'11"S, 73°05'50"O</td><td class="num">2.730 m</td><td class="num">2,05 km</td><td class="num">104,1° (ESE)</td></tr>
+            <tr><td><strong>Cerro Torre</strong></td><td>49°17'26"S, 73°05'56"O</td><td class="num">3.128 m</td><td class="num">2,09 km</td><td class="num">117,9° (ESE)</td></tr>
+            <tr><td><strong>Espolón rocoso negro (anclaje)</strong></td><td>49°17'02"S, 73°07'08"O</td><td class="num">~1.650 m</td><td class="num">0,47 km</td><td class="num">121,5° (ESE)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block" id="galeria">
+      <h2>4. Galería Fotogramétrica Completa (Fotogramas del Video Oficial)</h2>
+      <p>Archivo completo de los fotogramas y mosaicos extraídos del video difundido por Gendarmería Nacional Argentina utilizados para la verificación de siluetas, grietas y azimutes.</p>
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterGallery('all', this)">Todos (14)</button>
+        <button class="filter-btn" onclick="filterGallery('clave', this)">Mosaico y Encuadres Clave (4)</button>
+        <button class="filter-btn" onclick="filterGallery('circo', this)">Paneo Circo de los Altares (4)</button>
+        <button class="filter-btn" onclick="filterGallery('viedma', this)">Paneo Glaciar Viedma (6)</button>
+      </div>
+      <div class="gallery-grid" id="galleryGrid">
+        
+        <article class="gallery-card" data-cat="clave" onclick="openLightbox('assets/frames/image_5e399f.jpg', 'Mosaico panorámico continuo del Circo de los Altares', 'Ensamblaje panorámico completo utilizado para la resección angular Pothenot-Snellius (Cerro Rincón → Collado → Domo Blanco → Ag. Bífida → Cerro Torre).')">
+          <div class="gallery-thumb">
+            <img src="assets/frames/image_5e399f.jpg" alt="Mosaico panorámico continuo del Circo de los Altares" loading="lazy">
+            <span class="cat-badge cat-clave">Clave</span>
+          </div>
+          <div class="gallery-body">
+            <h4>Mosaico panorámico continuo del Circo de los Altares</h4>
+            <p>Ensamblaje panorámico completo utilizado para la resección angular Pothenot-Snellius (Cerro Rincón → Collado → Domo Blanco → Ag. Bífida → Cerro Torre).</p>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-cat="clave" onclick="openLightbox('assets/frames/image_5e2b0f.jpg', 'Encuadre Norte-Noreste: 5 gendarmes marchando rumbo NNE', 'Fotograma clave de avance de la cordada de 5 efectivos (+433 m al norte del paralelo 49°17&#39;02"S) hacia la cara sur del Cerro Rincón y la línea histórica previa a 1998.')">
+          <div class="gallery-thumb">
+            <img src="assets/frames/image_5e2b0f.jpg" alt="Encuadre Norte-Noreste: 5 gendarmes marchando rumbo NNE" loading="lazy">
+            <span class="cat-badge cat-clave">Clave</span>
+          </div>
+          <div class="gallery-body">
+            <h4>Encuadre Norte-Noreste: 5 gendarmes marchando rumbo NNE</h4>
+            <p>Fotograma clave de avance de la cordada de 5 efectivos (+433 m al norte del paralelo 49°17'02"S) hacia la cara sur del Cerro Rincón y la línea histórica previa a 1998.</p>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-cat="clave" onclick="openLightbox('assets/frames/vlcsnap-2026-12-21-23h05m57s103.jpg', 'Encuadre ESE: alineación Espolón rocoso negro → Cerro Torre', 'Fotograma de anclaje azimutal (118°–121°) que fija la línea de vista rígida del espolón rocoso de primer plano frente al macizo del Cerro Torre.')">
+          <div class="gallery-thumb">
+            <img src="assets/frames/vlcsnap-2026-12-21-23h05m57s103.jpg" alt="Encuadre ESE: alineación Espolón rocoso negro → Cerro Torre" loading="lazy">
+            <span class="cat-badge cat-clave">Clave</span>
+          </div>
+          <div class="gallery-body">
+            <h4>Encuadre ESE: alineación Espolón rocoso negro → Cerro Torre</h4>
+            <p>Fotograma de anclaje azimutal (118°–121°) que fija la línea de vista rígida del espolón rocoso de primer plano frente al macizo del Cerro Torre.</p>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-cat="clave" onclick="openLightbox('assets/frames/vlcsnap-2026-12-21-23h06m02s554.jpg', 'Cuadro dividido oficial: ejes ESE y NNE simultáneos', 'Composición del video oficial que muestra simultáneamente el eje hacia Cerro Torre (arriba) y el avance NNE hacia Cerro Rincón (abajo).')">
+          <div class="gallery-thumb">
+            <img src="assets/frames/vlcsnap-2026-12-21-23h06m02s554.jpg" alt="Cuadro dividido oficial: ejes ESE y NNE simultáneos" loading="lazy">
+            <span class="cat-badge cat-clave">Clave</span>
+          </div>
+          <div class="gallery-body">
+            <h4>Cuadro dividido oficial: ejes ESE y NNE simultáneos</h4>
+            <p>Composición del video oficial que muestra simultáneamente el eje hacia Cerro Torre (arriba) y el avance NNE hacia Cerro Rincón (abajo).</p>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-cat="circo" onclick="openLightbox('assets/frames/vlcsnap-2026-12-21-23h06m19s887.jpg', 'Paneo Circo de los Altares — 23:06:19', 'Sector noreste del Circo de los Altares hacia Cerro Domo Blanco y agujas adyacentes.')">
+          <div class="gallery-thumb">
+            <img src="assets/frames/vlcsnap-2026-12-21-23h06m19s887.jpg" alt="Paneo Circo de los Altares — 23:06:19" loading="lazy">
+            <span class="cat-badge cat-circo">Circo</span>
+          </div>
+          <div class="gallery-body">
+            <h4>Paneo Circo de los Altares — 23:06:19</h4>
+            <p>Sector noreste del Circo de los Altares hacia Cerro Domo Blanco y agujas adyacentes.</p>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-cat="circo" onclick="openLightbox('assets/frames/vlcsnap-2026-12-21-23h06m36s898.jpg', 'Paneo Circo de los Altares — 23:06:36', 'Sector este del cordón montañoso: Aguja Cuatro Dedos y Aguja Bífida.')">
+          <div class="gallery-thumb">
+            <img src="assets/frames/vlcsnap-2026-12-21-23h06m36s898.jpg" alt="Paneo Circo de los Altares — 23:06:36" loading="lazy">
+            <span class="cat-badge cat-circo">Circo</span>
+          </div>
+          <div class="gallery-body">
+            <h4>Paneo Circo de los Altares — 23:06:36</h4>
+            <p>Sector este del cordón montañoso: Aguja Cuatro Dedos y Aguja Bífida.</p>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-cat="circo" onclick="openLightbox('assets/frames/vlcsnap-2026-12-21-23h06m42s815.jpg', 'Paneo Circo de los Altares — 23:06:42', 'Transición hacia Cerro Standhardt y vertiente oeste del cordón Cerro Torre.')">
+          <div class="gallery-thumb">
+            <img src="assets/frames/vlcsnap-2026-12-21-23h06m42s815.jpg" alt="Paneo Circo de los Altares — 23:06:42" loading="lazy">
+            <span class="cat-badge cat-circo">Circo</span>
+          </div>
+          <div class="gallery-body">
+            <h4>Paneo Circo de los Altares — 23:06:42</h4>
+            <p>Transición hacia Cerro Standhardt y vertiente oeste del cordón Cerro Torre.</p>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-cat="circo" onclick="openLightbox('assets/frames/vlcsnap-2026-12-21-23h06m53s013.jpg', 'Paneo Circo de los Altares — 23:06:53', 'Vista frontal del Cerro Torre con el espolón rocoso oscuro en primer plano.')">
+          <div class="gallery-thumb">
+            <img src="assets/frames/vlcsnap-2026-12-21-23h06m53s013.jpg" alt="Paneo Circo de los Altares — 23:06:53" loading="lazy">
+            <span class="cat-badge cat-circo">Circo</span>
+          </div>
+          <div class="gallery-body">
+            <h4>Paneo Circo de los Altares — 23:06:53</h4>
+            <p>Vista frontal del Cerro Torre con el espolón rocoso oscuro en primer plano.</p>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-cat="viedma" onclick="openLightbox('assets/frames/vlcsnap-2026-12-21-23h07m11s206.jpg', 'Paneo Glaciar Viedma — 23:07:11', 'Secuencia de aproximación y desplazamiento de efectivos sobre el campo de hielo.')">
+          <div class="gallery-thumb">
+            <img src="assets/frames/vlcsnap-2026-12-21-23h07m11s206.jpg" alt="Paneo Glaciar Viedma — 23:07:11" loading="lazy">
+            <span class="cat-badge cat-viedma">Glaciar Viedma</span>
+          </div>
+          <div class="gallery-body">
+            <h4>Paneo Glaciar Viedma — 23:07:11</h4>
+            <p>Secuencia de aproximación y desplazamiento de efectivos sobre el campo de hielo.</p>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-cat="viedma" onclick="openLightbox('assets/frames/vlcsnap-2026-12-21-23h07m22s537.jpg', 'Paneo Glaciar Viedma — 23:07:22', 'Efectivo equipado sobre grietas glaciares frente al glaciar colgante lateral.')">
+          <div class="gallery-thumb">
+            <img src="assets/frames/vlcsnap-2026-12-21-23h07m22s537.jpg" alt="Paneo Glaciar Viedma — 23:07:22" loading="lazy">
+            <span class="cat-badge cat-viedma">Glaciar Viedma</span>
+          </div>
+          <div class="gallery-body">
+            <h4>Paneo Glaciar Viedma — 23:07:22</h4>
+            <p>Efectivo equipado sobre grietas glaciares frente al glaciar colgante lateral.</p>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-cat="viedma" onclick="openLightbox('assets/frames/vlcsnap-2026-12-21-23h07m30s376.jpg', 'Paneo Glaciar Viedma — 23:07:30', 'Desplazamiento lateral del paneo mostrando cordada y pared glaciar.')">
+          <div class="gallery-thumb">
+            <img src="assets/frames/vlcsnap-2026-12-21-23h07m30s376.jpg" alt="Paneo Glaciar Viedma — 23:07:30" loading="lazy">
+            <span class="cat-badge cat-viedma">Glaciar Viedma</span>
+          </div>
+          <div class="gallery-body">
+            <h4>Paneo Glaciar Viedma — 23:07:30</h4>
+            <p>Desplazamiento lateral del paneo mostrando cordada y pared glaciar.</p>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-cat="viedma" onclick="openLightbox('assets/frames/vlcsnap-2026-12-21-23h07m37s233.jpg', 'Paneo Glaciar Viedma — 23:07:37', 'Vista de la ladera rocosa oscura y cordada sobre la superficie glaciar.')">
+          <div class="gallery-thumb">
+            <img src="assets/frames/vlcsnap-2026-12-21-23h07m37s233.jpg" alt="Paneo Glaciar Viedma — 23:07:37" loading="lazy">
+            <span class="cat-badge cat-viedma">Glaciar Viedma</span>
+          </div>
+          <div class="gallery-body">
+            <h4>Paneo Glaciar Viedma — 23:07:37</h4>
+            <p>Vista de la ladera rocosa oscura y cordada sobre la superficie glaciar.</p>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-cat="viedma" onclick="openLightbox('assets/frames/vlcsnap-2026-12-21-23h07m48s844.jpg', 'Paneo Glaciar Viedma — 23:07:48', 'Cinco efectivos en formación encordada frente al espolón lateral.')">
+          <div class="gallery-thumb">
+            <img src="assets/frames/vlcsnap-2026-12-21-23h07m48s844.jpg" alt="Paneo Glaciar Viedma — 23:07:48" loading="lazy">
+            <span class="cat-badge cat-viedma">Glaciar Viedma</span>
+          </div>
+          <div class="gallery-body">
+            <h4>Paneo Glaciar Viedma — 23:07:48</h4>
+            <p>Cinco efectivos en formación encordada frente al espolón lateral.</p>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-cat="viedma" onclick="openLightbox('assets/frames/vlcsnap-2026-12-21-23h07m58s402.jpg', 'Paneo Glaciar Viedma — 23:07:58', 'Vista longitudinal sobre el glaciar hacia el cordón sur.')">
+          <div class="gallery-thumb">
+            <img src="assets/frames/vlcsnap-2026-12-21-23h07m58s402.jpg" alt="Paneo Glaciar Viedma — 23:07:58" loading="lazy">
+            <span class="cat-badge cat-viedma">Glaciar Viedma</span>
+          </div>
+          <div class="gallery-body">
+            <h4>Paneo Glaciar Viedma — 23:07:58</h4>
+            <p>Vista longitudinal sobre el glaciar hacia el cordón sur.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="analisis">
+      <h2>5. Análisis Jurídico-Territorial y Objetivo Operativo</h2>
+      <h3>5.1. Vulneración del territorio chileno y del Acuerdo Binacional de 1998</h3>
+      <p>El <strong>Acuerdo de 1998</strong> (promulgado en Chile por el <a href="https://www.bcn.cl/leychile/Navegar?idNorma=140087" target="_blank" rel="noopener">Decreto N.° 1155, BCN</a>) estableció que desde el Monte Fitz Roy el límite desciende por la divisoria de aguas hasta el <strong>Punto A</strong> (49°16'37"S, 73°02'24"O), sigue en línea recta al <strong>Punto B</strong> (49°17'02"S, 73°05'12"O) y desde allí <em>«seguirá por el paralelo del lugar hacia el Occidente»</em> (<strong>paralelo 49°17'02"S</strong>). Al operar con la cámara a <strong>+232 m al norte</strong> (rango ±150 m: 82–382 m N) y la cordada a <strong>+433 m al norte</strong>, la patrulla superó inequívocamente el límite convenido hacia el sector norte del Circo de los Altares, vinculado al Parque Nacional Bernardo O'Higgins y al corredor chileno hacia el Monte Fitz Roy.</p>
+      <p>Asimismo, el Acuerdo encomendó exclusivamente a la <strong>Comisión Mixta de Límites Chile–Argentina</strong> la carta topográfica 1:50.000 y la demarcación definitiva de la Sección B. Ejecutar y difundir patrullajes uniformados de <em>«control y vigilancia fronteriza»</em> al norte del paralelo 49°17'02"S mientras la demarcación sigue pendiente contraviene el statu quo y el principio de buena fe bilateral.</p>
+
+      <h3>5.2. Hipótesis operativa principal: avance hacia la frontera pretendida histórica argentina</h3>
+      <p>Los fotogramas orientados al norte muestran a los cinco gendarmes encordados progresando activamente con rumbo <strong>NNE (~014°)</strong> hacia la pared sur del Cerro Rincón y el collado Rincón–Domo Blanco, a solo <strong>~647 m en línea recta</strong> de la latitud <strong>49°16'27"S</strong>, donde corre la antigua línea del <strong>límite pretendido por Argentina antes del Acuerdo de 1998</strong>. Sin pasos habilitados ni refugios argentinos al norte del paralelo 49°17'02"S en esa cuenca cerrada, la hipótesis operativa más probable y geoespacialmente consistente es que el objetivo final de la cordada fue alcanzar dicha frontera histórica previa a 1998.</p>
+    </section>
+
+    <section class="block" id="metadatos">
+      <h2>6. Metadatos de Fuentes Cartográficas Online y Stack Geomático</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Componente</th>
+              <th>Fuente / Herramienta exacta</th>
+              <th>Parámetros y constancia metodológica</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Satelital HD (Local)</strong></td><td>Google Satellite Tile Server (<code>mt0..mt3.google.com/vt/lyrs=s</code>)</td><td>Teselas RGB Web Mercator (<code>EPSG:3857</code>): Zoom 16 (~1,56 m/px; 130 teselas) y Zoom 17 (~0,78 m/px; 210 teselas).</td></tr>
+            <tr><td><strong>Satelital Regional</strong></td><td>ESRI World Imagery (<code>server.arcgisonline.com</code>)</td><td>Mosaico satelital regional (Zoom 10–14) para el mapa general de la Sección B y aproximación desde El Chaltén.</td></tr>
+            <tr><td><strong>Fuentes descartadas</strong></td><td>Bing Maps Aerial y OSM Overpass API</td><td>Bing descartado por bajo contraste sobre nieve (<code>std ≈ 11,8–13,3</code>); Overpass bloqueado (HTTP 406) y sustituido por Wikipedia GeoSearch.</td></tr>
+            <tr><td><strong>Capas vectoriales</strong></td><td>Wikimedia Commons GeoJSON + Decreto N.° 1155 (BCN)</td><td>9 entidades <code>EPSG:4326</code> (Sección B, Acuerdo 1998, trazas previas Chile/Argentina, peritos 1898) validadas contra BCN.</td></tr>
+            <tr><td><strong>AWS / Embeddings</strong></td><td><strong>No utilizados</strong> (constancia explícita)</td><td>No se usaron buckets AWS Open Data (Sentinel-2 COG 10 m/px) ni embeddings satelitales externos (AlphaEarth, Tessera); la geosemántica se resolvió por fotogrametría directa y trigonometría geodésica sobre mosaicos de 0,78–1,56 m/px.</td></tr>
+            <tr><td><strong>Stack Python</strong></td><td>Python <code>3.11.2</code>: <code>numpy 2.1.3</code>, <code>Pillow 11.1.0</code>, <code>matplotlib 3.10.1</code> (<code>mplot3d</code>), <code>pypdf 7.2.0</code>, <code>pypdfium2</code></td><td>Fórmulas geodésicas Haversine/azimut esférico, optimizador Pothenot-Snellius, renderizado 2D/3D y compilación PDF vía Chromium CDP.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Fuentes Documentales</h3>
+      <ul>
+        <li><a href="https://www.bcn.cl/leychile/Navegar?idNorma=140087" target="_blank" rel="noopener">Biblioteca del Congreso Nacional de Chile — Decreto N.° 1155 (Acuerdo de 1998)</a></li>
+        <li><a href="https://x.com/MiguelCalisto/status/2134755413707153565?s=08" target="_blank" rel="noopener">Publicación original en X — Senador Miguel Ángel Calisto (20 dic. 2026)</a></li>
+        <li><a href="https://xn--sealcalafate-bhb.com/contenido/26298/la-patrulla-de-gendarmeria-en-el-circo-de-los-altares-genero-repercusiones-en-ch" target="_blank" rel="noopener">Señal Calafate (21 dic. 2026) — Cobertura de la patrulla GEAM (85,7 km)</a></li>
+        <li><a href="https://www.cnnchile.com/pais/senador-calisto-exige-nota-protesta-tras-denunciar-presencia-de-gendarmes-argentinos-en-campo-de-hielo-sur/" target="_blank" rel="noopener">CNN Chile (21 dic. 2026) — Repercusiones y solicitud de nota de protesta</a></li>
+        <li><a href="https://www.adnradio.cl/2026/12/21/senador-acusa-a-argentina-de-vulnerar-territorio-chileno-y-exige-reaccion-inmediata-de-cancilleria-violan-la-soberania-nacional/" target="_blank" rel="noopener">ADN Radio (21 dic. 2026) — Declaraciones parlamentarias</a></li>
+        <li><a href="https://g5noticias.cl/2026/12/21/senador-calisto-denuncia-nuevo-ingreso-de-gendarmeria-argentina-en-zona-no-delimitada-de-campos-de-hielo/" target="_blank" rel="noopener">G5 Noticias (21 dic. 2026) — Contexto territorial Parque Nacional Bernardo O'Higgins</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" onclick="closeLightbox(event, true)">✕ Cerrar</button>
+    <img id="lbImg" src="" alt="">
+    <div class="lightbox-cap" id="lbCap"></div>
+  </div>
+
+  <footer>
+    Informe Técnico Forense Online — Circo de los Altares (Campo de Hielo Patagónico Sur) • 22 de diciembre de 2026 •
+    <a href="assets/media/Informe_Tecnico_Forense_Circo_de_los_Altares_V2_2026.pdf" download="Informe_Tecnico_Forense_Circo_de_los_Altares_V2_2026.pdf">Descargar versión PDF completa (V2)</a>
+  </footer>
+
+  <script>
+    function openLightbox(src, title, desc) {
+      document.getElementById('lbImg').src = src;
+      document.getElementById('lbCap').innerHTML = '<strong>' + title + '</strong><br>' + desc;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox(e, force) {
+      if (force || e.target.id === 'lightbox') {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('open');
+    });
+    function filterGallery(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.gallery-card').forEach(card => {
+        card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
